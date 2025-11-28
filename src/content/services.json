@@ -1,0 +1,23 @@
+[
+  {
+    "id": "svc-website",
+    "name": "Website Design",
+    "summary": "Custom responsive websites built to convert.",
+    "price": 3500,
+    "active": true
+  },
+  {
+    "id": "svc-seo",
+    "name": "SEO Optimization",
+    "summary": "Improve organic search visibility and rankings.",
+    "price": 1200,
+    "active": true
+  },
+  {
+    "id": "svc-support",
+    "name": "Monthly Support",
+    "summary": "Ongoing updates, backups and small changes.",
+    "price": 200,
+    "active": false
+  }
+]

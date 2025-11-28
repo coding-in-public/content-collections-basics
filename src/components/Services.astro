@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+import Section from "./Section.astro";
+
+const services = await getCollection("services", ({ data }) => data.active);
+---
+
+<Section
+  name="Services"
+  type="Content Collection"
+  isLocal={true}
+  helper="file()"
+  loader="inline"
+>
+  <ul class="flex flex-wrap gap-6">
+    {
+      services.map(({ data }) => (
+        <li class="grid gap-2 justify-items-start">
+          <p class="text-2xl font-bold">{data.name}</p>
+          <p>{data.summary}</p>
+          <span class="border border-muted px-1.5 py-0.5 rounded">
+            {data.price.toLocaleString("en-US", {
+              style: "currency",
+              currency: "USD",
+            })}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

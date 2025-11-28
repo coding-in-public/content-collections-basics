@@ -1,0 +1,40 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Wireless Headphones",
+      "price": 7999,
+      "category": "Electronics",
+      "description": "High-quality wireless headphones with noise cancellation",
+      "inStock": true,
+      "dateAvailable": "2024-06-15"
+    },
+    {
+      "id": "2",
+      "name": "USB-C Cable",
+      "price": 1299,
+      "category": "Accessories",
+      "description": "Durable USB-C charging cable, 6ft length",
+      "inStock": true,
+      "dateAvailable": "2024-06-15"
+    },
+    {
+      "id": "3",
+      "name": "Laptop Stand",
+      "price": 3499,
+      "category": "Office",
+      "description": "Adjustable aluminum laptop stand for better ergonomics",
+      "inStock": false,
+      "dateAvailable": "2024-06-15"
+    },
+    {
+      "id": "4",
+      "name": "Mechanical Keyboard",
+      "price": 11999,
+      "category": "Electronics",
+      "description": "RGB mechanical keyboard with custom switches",
+      "inStock": true,
+      "dateAvailable": "2024-06-15"
+    }
+  ]
+}

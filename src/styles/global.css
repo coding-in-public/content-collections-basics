@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-base: #0e1016;
+  --color-foreground: #fefefe;
+  --color-grid: rgba(255, 255, 255, 0.05);
+  --color-muted: rgba(255, 255, 255, 0.5);
+  --color-primary: #5e6ad2;
+  --color-secondary: #8b95f2;
+  --transition-spring: linear(
+    0,
+    0.012 0.9%,
+    0.05 2%,
+    0.411 9.2%,
+    0.517 11.8%,
+    0.611 14.6%,
+    0.694 17.7%,
+    0.765 21.1%,
+    0.824 24.8%,
+    0.872 28.9%,
+    0.91 33.4%,
+    0.939 38.4%,
+    0.977 50.9%,
+    0.994 68.4%,
+    1
+  );
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-base);
+  color: var(--color-foreground);
+}
+
+.grid-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+  pointer-events: none;
+  z-index: -1;
+}

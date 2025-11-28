@@ -1,0 +1,41 @@
+---
+type Props = {
+  name: string;
+  type: "Content Collection" | "Live Content Collection";
+  isLocal?: boolean;
+  helper?: string;
+  loader: "inline" | "object" | "live";
+};
+
+const { name, type, isLocal, helper, loader } = Astro.props;
+---
+
+<div class="bg-base">
+  <p class="rounded-t-xl bg-foreground text-xl font-bold text-base px-6 py-4">
+    {name}
+  </p>
+  <div class="p-6 border border-foreground">
+    <slot />
+  </div>
+  <div
+    class="p-6 border-l border-r border-b border-foreground text-muted rounded-b-xl flex flex-wrap justify-between gap-6"
+  >
+    <p>
+      <span class="font-bold text-foreground">Type:</span>
+      {type}
+    </p>
+
+    <p>
+      <span class="font-bold text-foreground">Data Source:</span>
+      {isLocal ? "Local" : "Remote"} ({loader} loader)
+    </p>
+    {
+      isLocal && helper ? (
+        <p>
+          <span class="font-bold text-foreground">Helper:</span>
+          {helper}
+        </p>
+      ) : null
+    }
+  </div>
+</div>

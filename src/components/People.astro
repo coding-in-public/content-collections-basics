@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import Section from "./Section.astro";
+import Image from "astro/components/Image.astro";
+
+const people = await getCollection("people");
+---
+
+<Section
+  name="People"
+  type="Content Collection"
+  isLocal={true}
+  helper="glob()"
+  loader="inline"
+>
+  <ul class="flex flex-wrap gap-6">
+    {
+      people.map(({ data }) => (
+        <li class="grid gap-2 justify-items-start">
+          <p class="text-xl font-semibold">{data.name}</p>
+          <Image
+            src={data.image}
+            alt={data.name}
+            width={100}
+            height={100}
+            class="rounded-full"
+          />
+        </li>
+      ))
+    }
+  </ul>
+</Section>

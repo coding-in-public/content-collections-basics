@@ -1,0 +1,51 @@
+---
+import BaseLayout from "@/layout/BaseLayout.astro";
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection("products", ({ data }) => data.inStock);
+  return posts.map((post) => ({
+    params: { slug: post.data.id },
+    props: { post },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+
+const { dateAvailable, description, id, name, price, category, date } =
+  post.data;
+---
+
+<BaseLayout title={name}>
+  <div class="prose-xl p-6">
+    <p class="px-2.5 py-1.5 rounded border border-muted text-sm max-w-fit">
+      Post #{id}
+    </p>
+    <h1>{name}</h1>
+    <p>
+      Available since<em>{new Date(dateAvailable).toLocaleDateString()}</em>
+    </p>
+    <p>{description}</p>
+
+    <p>
+      Category: <strong>{category}</strong>
+    </p>
+    <p>
+      Price: <strong
+        >{
+          price.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+          })
+        }</strong
+      >
+    </p>
+    <hr />
+    <a
+      href="/"
+      class="px-6 py-2.5 rounded border border-muted text-foreground max-w-fit bg-grid hover:bg-foreground hover:text-base ease-in-out duration-500 transform-colors"
+      >Home</a
+    >
+  </div>
+</BaseLayout>

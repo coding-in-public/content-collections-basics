@@ -1,0 +1,22 @@
+{
+  "name": "live-content-collections-first-look",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "server": "json-server data.json"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.17",
+    "astro": "^5.16.0",
+    "json-server": "^1.0.0-beta.3",
+    "tailwindcss": "^4.1.17"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.7",
+    "@tailwindcss/typography": "^0.5.19"
+  }
+}
